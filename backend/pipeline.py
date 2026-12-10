@@ -878,7 +878,8 @@ async def run_pipeline(
                               top_50=top_50_rechecked, checked=strict_checked, passed=strict_passed or 0,
                               pool_size=pool_size, tcp_live=tcp_live_count,
                               candidates=metrics.get("candidates"),
-                              check_from=os.environ.get("CHECK_FROM", "GitHub Actions"))
+                              check_from=os.environ.get("CHECK_FROM", "GitHub Actions"),
+                              extras=opts.get("verify_extras"))
             configs["status.json"] = json.dumps(st, ensure_ascii=False, indent=1)
         except Exception as e:
             await emit("log", {"level": "warn", "text": f"status.json: {e}"})

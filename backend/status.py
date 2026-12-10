@@ -16,6 +16,13 @@ STATUS_FILE = ROOT / "status.json"
 VERIFIER = "mihomo: HTTPS-проба + закачка ≥200 КБ + сервисы + целостность"
 
 
+def verifier_label(*, extras: bool | None = None) -> str:
+    """Не давай status.json обещать сервисы/целостность, если их выключили."""
+    if extras is False:
+        return "mihomo: HTTPS-проба + закачка ≥200 КБ"
+    return VERIFIER
+
+
 def _is_tunnel(n: dict) -> bool:
     return str(n.get("protocol", "")).lower() not in ("http", "https", "socks5")
 
@@ -46,14 +53,15 @@ def _diversity(nodes: list[dict]) -> dict:
 def build_status(*, kind: str, selected: list[dict], top_100: list[dict], top_50: list[dict],
                  checked: int, passed: int, pool_size: int | None = None,
                  tcp_live: int | None = None, candidates: int | None = None,
-                 check_from: str = "GitHub Actions") -> dict:
+                 check_from: str = "GitHub Actions",
+                 extras: bool | None = None) -> dict:
     now = datetime.now(timezone.utc)
     svc = Counter(t for n in selected for t in (n.get("svc") or []))
     return {
         "updated_at": now.isoformat(timespec="seconds"),
         "updated_label": now.strftime("%d.%m %H:%M UTC"),
         "kind": kind,
-        "verifier": VERIFIER,
+        "verifier": verifier_label(extras=extras),
         "check_from": check_from,
         "main": {**_summ(selected), "diversity": _diversity(selected)},
         "top100": {**_summ(top_100), "diversity": _diversity(top_100)},

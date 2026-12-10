@@ -456,6 +456,8 @@ def test_pool_and_extras():
     test("status: сервисы посчитаны", st["services"], {"telegram": 2, "youtube": 1, "ai": 0})
     test("status: страны", st["main"]["countries"], 2)
     test("status: медиана скорости", st["main"]["median_kbps"], 200)
+    st_fast = build_status(kind="generate", selected=[], top_100=[], top_50=[], checked=1, passed=1, extras=False)
+    test("status: verifier честный без extras", st_fast["verifier"], "mihomo: HTTPS-проба + закачка ≥200 КБ")
     test("status: diversity metrics", st["main"]["diversity"]["credential_groups"], 1)
     test("status: json-сериализуем", bool(json.dumps(st)), True)
 

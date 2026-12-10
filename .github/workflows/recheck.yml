@@ -64,9 +64,10 @@ jobs:
           curl -fsSL -o NetherLink-100.yaml "https://raw.githubusercontent.com/${{ github.repository }}/subscription/NetherLink-100.yaml" || echo "No top-100"
           curl -fsSL -o NetherLink-50.yaml  "https://raw.githubusercontent.com/${{ github.repository }}/subscription/NetherLink-50.yaml"  || echo "No top-50"
 
-      - name: Run recheck
+      - name: Run strict recheck
         env:
           CHECK_FROM: GitHub Actions
+          VERIFY_EXTRAS: "1"
         run: python -m backend.recheck_headless
 
       - name: Validate rechecked subscription

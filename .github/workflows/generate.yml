@@ -20,8 +20,6 @@ jobs:
     # Strict verification is network-heavy; keep the run bounded and let
     # the source budgets stop candidate explosion before the hard timeout.
     timeout-minutes: 90
-    env:
-      VERIFY_EXTRAS: "0"
     permissions:
       contents: write
 
@@ -73,6 +71,9 @@ jobs:
       - name: Run proxy generator
         env:
           CHECK_FROM: GitHub Actions
+          # Publish only after the complete service/integrity pass. The
+          # candidate budgets above keep the full strict run within CI time.
+          VERIFY_EXTRAS: "1"
         run: python -m backend.headless
 
       - name: Validate generated subscription

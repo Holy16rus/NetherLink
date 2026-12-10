@@ -431,7 +431,8 @@ async def run_strict():
     try:
         st = build_status(kind="recheck", selected=selected, top_100=top_100, top_50=top_50,
                           checked=len(attempted), passed=len(passed), pool_size=len(merged),
-                          check_from=os.environ.get("CHECK_FROM", "GitHub Actions"))
+                          check_from=os.environ.get("CHECK_FROM", "GitHub Actions"),
+                          extras=True)
         (ROOT / "status.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), "utf-8")
     except Exception as e:
         print(f"  [~] status.json: {e}")
