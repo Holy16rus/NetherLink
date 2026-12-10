@@ -491,9 +491,9 @@ async def verify_nodes(nodes: list[dict], cancel_event: asyncio.Event | None = N
         raise RuntimeError("mihomo не найден (MIHOMO_BINARY / ~/bin/mihomo / PATH)")
     extras_on = EXTRAS_ON if extras is None else bool(extras)
     ref_hash = await asyncio.to_thread(reference_hash) if extras_on else None
-    if emit is not None and extras_on:
+    if emit is not None:
         await emit("log", {"level": "info",
-                           "text": "Verify: эталон целостности " + ("получен" if ref_hash else "недоступен — проверка целостности пропущена")})
+                           "text": "Verify: extras " + ("включены, эталон целостности " + ("получен" if ref_hash else "недоступен") if extras_on else "выключены для ускоренного прогона")})
     batches = [nodes[i:i + batch_size] for i in range(0, len(nodes), batch_size)]
     passed_all: list[dict] = []
     checked_all: list[dict] = []
