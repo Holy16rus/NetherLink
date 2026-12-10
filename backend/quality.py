@@ -83,6 +83,31 @@ def backend_key(node):
     return (proto, str(node.get("server", "")).lower(), int(node.get("port", 0) or 0), cred)
 
 
+def credential_key(node):
+    """Группа одинаковых учётных данных без раскрытия самих данных.
+
+    Публичные подборки часто содержат десятки IP с одним VMess UUID или
+    Shadowsocks-паролем. Это разные входы, но одна зависимость: если backend
+    умер, пользователь теряет сразу половину top-списка. Ключ используется
+    только для лимита разнообразия и никогда не попадает в status.json.
+    """
+    proto = str(node.get("protocol", "")).lower()
+    if proto in ("vless", "vmess"):
+        value = str(node.get("uuid") or "").strip().lower()
+    elif proto in ("trojan", "ss", "hysteria2", "hy2"):
+        value = str(node.get("password") or "").strip().lower()
+        if proto == "ss":
+            cipher = str(node.get("cipher") or "").strip().lower()
+            value = f"{cipher}|{value}"
+    elif proto in ("http", "https", "socks5"):
+        user = str(node.get("username") or "").strip().lower()
+        password = str(node.get("password") or "").strip()
+        value = f"{user}|{password}" if user else ""
+    else:
+        value = ""
+    return (proto, value) if value.strip("|") else None
+
+
 def subnet_key(node) -> str:
     """Ключ «/24-подсети»: по резолвнутому IP, если он есть, иначе по server."""
     ip = _as_ip(node.get("_ip") or node.get("server", ""))
@@ -173,13 +198,13 @@ def rank_key(node, rate_fn):
 def _caps_for(limit: int):
     """Базовые лимиты (масштабируются при нехватке пула)."""
     if limit <= 60:
-        subnet_cap, backend_cap = 3, 1
+        subnet_cap, backend_cap, credential_cap = 3, 1, 3
     elif limit <= 150:
-        subnet_cap, backend_cap = 4, 1
+        subnet_cap, backend_cap, credential_cap = 4, 1, 6
     else:
-        subnet_cap, backend_cap = 8, 2
+        subnet_cap, backend_cap, credential_cap = 8, 2, 12
     worker_cap = max(5, int(limit * 0.30))
-    return subnet_cap, backend_cap, worker_cap
+    return subnet_cap, backend_cap, credential_cap, worker_cap
 
 
 def select_quality(nodes, limit, rate_fn, http_share=0.5):
@@ -202,24 +227,28 @@ def select_quality(nodes, limit, rate_fn, http_share=0.5):
         tun_pool = ranked
         want_http = 0
 
-    base_subnet, base_backend, base_worker = _caps_for(limit)
+    base_subnet, base_backend, base_credential, base_worker = _caps_for(limit)
     picked = []
     picked_ids = set()
     subnets = {}
     backends = {}
+    credentials = {}
     workers = 0
     http_count = 0
 
-    def try_pick(n, subnet_cap, backend_cap, worker_cap):
+    def try_pick(n, subnet_cap, backend_cap, credential_cap, worker_cap):
         nonlocal workers, http_count
         nid = id(n)
         if nid in picked_ids:
             return
         sk = subnet_key(n)
         bk = backend_key(n)
+        ck = credential_key(n)
         if subnets.get(sk, 0) >= subnet_cap:
             return
         if backends.get(bk, 0) >= backend_cap:
+            return
+        if ck is not None and credentials.get(ck, 0) >= credential_cap:
             return
         worker = is_worker_like(n)
         if worker and workers >= worker_cap:
@@ -227,6 +256,8 @@ def select_quality(nodes, limit, rate_fn, http_share=0.5):
         picked_ids.add(nid)
         subnets[sk] = subnets.get(sk, 0) + 1
         backends[bk] = backends.get(bk, 0) + 1
+        if ck is not None:
+            credentials[ck] = credentials.get(ck, 0) + 1
         if worker:
             workers += 1
         if is_http_like(n):
@@ -236,6 +267,7 @@ def select_quality(nodes, limit, rate_fn, http_share=0.5):
     for scale in (1, 2, 4):
         subnet_cap = base_subnet * scale
         backend_cap = base_backend * scale
+        credential_cap = base_credential * scale
         worker_cap = int(base_worker * (scale if scale > 1 else 1.35))
         # фаза 1: http/socks5 до целевой доли
         for n in http_pool:
@@ -243,23 +275,32 @@ def select_quality(nodes, limit, rate_fn, http_share=0.5):
                 break
             if len(picked) >= limit:
                 break
-            try_pick(n, subnet_cap, backend_cap, worker_cap)
+            try_pick(n, subnet_cap, backend_cap, credential_cap, worker_cap)
         # фаза 2: туннели до заполнения
         for n in tun_pool:
             if len(picked) >= limit:
                 break
-            try_pick(n, subnet_cap, backend_cap, worker_cap)
+            try_pick(n, subnet_cap, backend_cap, credential_cap, worker_cap)
         if len(picked) >= limit:
             break
 
-    # добор без лимитов — короткий список хуже, чем «сверхлимит по подсети»
+    # Добор разрешает превысить подсеть/backend при нехватке разнообразия,
+    # но никогда не отменяет потолок одинаковых credentials: один умерший
+    # backend не должен вычистить весь top-список разом.
     if len(picked) < limit:
+        fallback_credential_cap = base_credential * 4
         for n in ranked:
             if len(picked) >= limit:
                 break
-            if id(n) not in picked_ids:
-                picked_ids.add(id(n))
-                picked.append(n)
+            if id(n) in picked_ids:
+                continue
+            ck = credential_key(n)
+            if ck is not None and credentials.get(ck, 0) >= fallback_credential_cap:
+                continue
+            picked_ids.add(id(n))
+            if ck is not None:
+                credentials[ck] = credentials.get(ck, 0) + 1
+            picked.append(n)
 
     return sorted(picked, key=lambda n: rank_key(n, rate_fn))
 

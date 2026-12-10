@@ -32,6 +32,17 @@ def _summ(nodes: list[dict]) -> dict:
     }
 
 
+def _diversity(nodes: list[dict]) -> dict:
+    """Метрики устойчивости списка без публикации credentials."""
+    from backend.quality import credential_key
+
+    groups = Counter(key for n in nodes if (key := credential_key(n)) is not None)
+    return {
+        "credential_groups": len(groups),
+        "largest_credential_group": max(groups.values(), default=0),
+    }
+
+
 def build_status(*, kind: str, selected: list[dict], top_100: list[dict], top_50: list[dict],
                  checked: int, passed: int, pool_size: int | None = None,
                  tcp_live: int | None = None, candidates: int | None = None,
@@ -44,9 +55,9 @@ def build_status(*, kind: str, selected: list[dict], top_100: list[dict], top_50
         "kind": kind,
         "verifier": VERIFIER,
         "check_from": check_from,
-        "main": _summ(selected),
-        "top100": _summ(top_100),
-        "top50": _summ(top_50),
+        "main": {**_summ(selected), "diversity": _diversity(selected)},
+        "top100": {**_summ(top_100), "diversity": _diversity(top_100)},
+        "top50": {**_summ(top_50), "diversity": _diversity(top_50)},
         "verify": {
             "checked": checked,
             "passed": passed,

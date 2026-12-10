@@ -108,7 +108,10 @@ def test_generator():
 
     clash = generate_config_clash(nodes[:2])
     test("clash yaml has proxies", "proxies:" in clash, True)
+    test("clash yaml disables LAN exposure", "allow-lan: false" in clash, True)
+    test("clash yaml uses rule mode", "mode: rule" in clash, True)
     test("clash yaml has rules", "MATCH,DIRECT" in clash, True)
+    test("clash yaml group references are quoted safely", '"Auto-Смена"' in clash, True)
 
     v2ray = generate_config_v2ray(nodes[:1])
     test("v2ray json", '"http"' in v2ray, True)
@@ -286,8 +289,10 @@ def test_dnsbl():
     print("\n── services.py: DNSBL ──")
     from backend.services import _dnsbl_query, _is_public_ip
 
-    test("наш прокси (135.87.39.23) в спам-базе", _dnsbl_query("135.87.39.23", "bl.spamcop.net"), True)
-    test("8.8.8.8 (Google) чистый", _dnsbl_query("8.8.8.8", "bl.spamcop.net"), False)
+    # DNSBL меняется во времени, поэтому проверяем контракт функции, а не
+    # вечное состояние конкретного IP в сторонней базе.
+    test("DNSBL returns bool", isinstance(_dnsbl_query("135.87.39.23", "bl.spamcop.net"), bool), True)
+    test("8.8.8.8 (Google) clean", _dnsbl_query("8.8.8.8", "bl.spamcop.net"), False)
     test("is_public_ip 8.8.8.8", _is_public_ip("8.8.8.8"), True)
     test("is_public_ip 10.0.0.1 (private)", _is_public_ip("10.0.0.1"), False)
     test("is_public_ip localhost", _is_public_ip("127.0.0.1"), False)
@@ -360,7 +365,7 @@ def test_pipeline_limited():
             emit=emit,
         )
 
-        test("pipeline status", result["status"], "done", condition=result["status"] in ("done", "error"))
+        test("pipeline status", result["status"], condition=result["status"] in ("done", "error"))
 
         if result["status"] == "done":
             test("has selected proxies", result["metrics"]["selected"] > 0, True)
@@ -442,6 +447,7 @@ def test_pool_and_extras():
     test("status: сервисы посчитаны", st["services"], {"telegram": 2, "youtube": 1, "ai": 0})
     test("status: страны", st["main"]["countries"], 2)
     test("status: медиана скорости", st["main"]["median_kbps"], 200)
+    test("status: diversity metrics", st["main"]["diversity"]["credential_groups"], 1)
     test("status: json-сериализуем", bool(json.dumps(st)), True)
 
     # telegram: URI из HTML-поста (br, html-сущности, хвостовая пунктуация)
@@ -470,6 +476,29 @@ def test_pool_and_extras():
         finally:
             C.ROOT = old
             C.SOURCES_FILE = old_sf
+
+
+def test_quality_credential_diversity():
+    from backend.quality import credential_key, select_quality
+
+    def ss(i, password):
+        octet = (i % 200) + 1
+        block = ((i - 1) // 200) + 1
+        return {"protocol": "ss", "server": f"198.51.{block}.{octet}", "port": 443,
+                "cipher": "aes-256-gcm", "password": password,
+                "latency_ms": i}
+
+    # Один источник не должен забивать top-50 десятками IP с одним паролем.
+    nodes = [ss(i, "same-secret") for i in range(1, 31)]
+    nodes += [ss(100 + i, f"secret-{i}") for i in range(1, 101)]
+    selected = select_quality(nodes, 50, lambda _node: 0.5, http_share=0)
+    test("quality: top-50 remains full", len(selected), 50)
+    groups = {}
+    for node in selected:
+        key = credential_key(node)
+        groups[key] = groups.get(key, 0) + 1
+    test("quality: credential groups diversify top-50", max(groups.values(), default=0) <= 12, True)
+    test("quality: unique credential groups survive", len(groups) >= 20, True)
 
 
 def test_generator_service_groups():
@@ -533,6 +562,7 @@ if __name__ == "__main__":
     test_dnsbl()
     test_pool_and_extras()
     test_generator_service_groups()
+    test_quality_credential_diversity()
     test_tune_decisions()
 
     print("\n── checker.py (network required) ──")

@@ -17,34 +17,12 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Cache sing-box binary
-        uses: actions/cache@v4
-        id: singbox-cache
-        with:
-          # apt-get install sing-box кладёт бинарник в /usr/bin, а не /usr/local/bin.
-          path: /usr/bin/sing-box
-          key: sing-box-${{ runner.os }}-1.11.5
-          restore-keys: sing-box-${{ runner.os }}-
-
-      - name: Install sing-box
-        if: steps.singbox-cache.outputs.cache-hit != 'true'
-        run: |
-          curl -fsSL https://sing-box.app/gpg.key | sudo tee /etc/apt/trusted.gpg.d/sagernet.asc
-          echo "deb https://deb.sagernet.org/ * *" | sudo tee /etc/apt/sources.list.d/sagernet.list
-          sudo apt-get update && sudo apt-get install -y sing-box
-
-      - name: Install Xray core (Happ-совместимый клиент)
-        run: |
-          curl -fsSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v25.12.8/Xray-linux-64.zip
-          python3 -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')"
-          sudo cp /tmp/xray/xray /usr/local/bin/xray
-          sudo cp /tmp/xray/geoip.dat /tmp/xray/geosite.dat /usr/local/bin/
-          sudo chmod +x /usr/local/bin/xray
-
+      # Strict verification uses mihomo (the FLClash core).
+      # No secondary client is installed in this production path.
       - name: Cache mihomo binary (ядро FLClash — строгая проверка нод)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: mihomo-cache
         with:
           path: /usr/local/bin/mihomo
@@ -58,7 +36,7 @@ jobs:
           sudo chmod +x /usr/local/bin/mihomo
           /usr/local/bin/mihomo -v
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -91,6 +69,9 @@ jobs:
           CHECK_FROM: GitHub Actions
         run: python -m backend.recheck_headless
 
+      - name: Validate rechecked subscription
+        run: python -m backend.validate_outputs
+
       - name: Deploy rechecked configs to subscription + stats branches
         if: success()
         run: |
@@ -111,8 +92,8 @@ jobs:
           git rm -rf . 2>/dev/null || true
           git clean -fdx 2>/dev/null || true
           cp -f /tmp/nl-sub/NetherLink*.yaml /tmp/nl-sub/NetherLink*.json /tmp/nl-sub/NetherLink-Xray*.txt . 2>/dev/null || true
-          # Строгий recheck пересобирает все списки из живых (пул + текущие). Перекрываем всё, что
-          # он записал; если запуск ничего не записал (все мертвы — сбой сети), остаются прежние файлы.
+          # До этого места recheck обязан пройти строгий gate и validate_outputs.
+          # При нулевом результате workflow завершается, старые файлы не перепубликуются.
           for f in /tmp/nl-recheck/NetherLink*.yaml /tmp/nl-recheck/NetherLink*.json /tmp/nl-recheck/NetherLink-Xray*.txt /tmp/nl-recheck/status.json; do
             [ -f "$f" ] && cp -f "$f" .
           done

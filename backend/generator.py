@@ -133,8 +133,11 @@ def generate_config_clash(nodes):
         'name: "NetherLink"',
         "port: 7890",
         "socks-port: 7891",
-        "allow-lan: true",
-        "mode: Global",
+        # Публичная подписка не должна превращать локальный порт в LAN-прокси.
+        # Пользователь может включить доступ к LAN вручную в клиенте.
+        "allow-lan: false",
+        # Правила ниже должны реально применяться: Global их обходит.
+        "mode: rule",
         "log-level: info",
         "external-controller: 127.0.0.1:9090",
         "",

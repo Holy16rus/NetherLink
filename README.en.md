@@ -21,9 +21,10 @@ https://raw.githubusercontent.com/Holy16rus/NetherLink/subscription/NetherLink-1
 https://raw.githubusercontent.com/Holy16rus/NetherLink/subscription/NetherLink-50.yaml
 ```
 
-- **NetherLink-Clash.yaml** — full set (~500 proxies: ~250 tunnel + ~250 HTTP/SOCKS)
+- **NetherLink-Clash.yaml** — all nodes that passed strict verification (the count is reported in `status.json`)
 - **NetherLink-100.yaml** — selected top-100
 - **NetherLink-50.yaml** — top-50, rechecked hourly
+- Clash configs use `mode: rule`; `allow-lan: false` keeps the local proxy listener off the LAN by default
 
 ### Happ / Xray (tunnel-only: vless/vmess/trojan/ss)
 
@@ -57,6 +58,8 @@ Browse all files: [stats branch](https://github.com/Holy16rus/NetherLink/tree/st
 - **Speed test** — bandwidth measurement via 1MB download
 - **Strict verification** — mihomo per-node listener: HTTPS request with certificate check + ≥200 KB download; then Telegram / YouTube / AI-API reachability, plain-HTTP integrity, exit IP/country, speed
 - **Reserve pool** — up to 1500 verified nodes kept in the `stats` branch; the whole pool is re-checked hourly and the lists are rebuilt from what is alive right now
+- **Diversity limits** — selection caps repeated backends, subnets, worker channels, and identical credentials so one leaked UUID/password cannot dominate the top lists
+- **Publication gate** — generated YAML is checked with mihomo, group references and `status.json` counts are cross-checked before deployment
 - **Geolocation** via MaxMind GeoLite2 (local) with ip-api.com fallback
 - **Multi-format output**: Clash YAML, V2Ray JSON, Sing-box JSON
 - **Web interface** with SSE streaming, FULL / DATA mode selection, live logs
@@ -81,7 +84,7 @@ Open `http://127.0.0.1:1488` in your browser.
 
 ## Automated Generation (CI/CD)
 
-The repository automatically regenerates all subscriptions every **4 hours** (and re-checks the pool hourly) via GitHub Actions. Configs go to the `subscription` branch, live proxies to the `stats` branch.
+The repository automatically regenerates all subscriptions every **4 hours** (and re-checks the pool hourly) via GitHub Actions. Configs go to the `subscription` branch, live proxies to the `stats` branch. A strict recheck stops publication when the live result is suspiciously small, so a runner/network outage cannot overwrite good data with an empty list.
 
 A [free MaxMind license key](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) is required as `GEOIP_LICENSE_KEY` in repository secrets.
 

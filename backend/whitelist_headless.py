@@ -2,7 +2,7 @@
 
 Собирает конфиги для обхода белых списков РФ из публичных подборок
 (igareck/vpn-configs-for-russia, whoahaow/rjsxrd, zieng2/wl), проверяет
-TCP + протокол через sing-box и пишет файлы для ветки `whitelist`:
+TCP и строгий клиентский путь через mihomo и пишет файлы для ветки `whitelist`:
   NetherLink-WhiteList.txt   — все живые (универсальный импорт)
   NetherLink-WhiteList.yaml  — Clash-конфиг (FLClash), валиден для mihomo
   whitelist-meta.json        — статистика прогона

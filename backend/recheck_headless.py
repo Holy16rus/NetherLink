@@ -373,8 +373,14 @@ async def run_strict():
     print(f"  [+] Strict pass: {len(passed)}/{len(attempted)} проверено (из {len(all_nodes)})")
 
     if not passed:
+        # Fail closed: иначе workflow продолжит работу с файлами, скачанными
+        # из старой subscription-ветки, и перепубликует их как «свежий» recheck.
         print("  [!] Ни одна нода не прошла — подписки не трогаем (вероятно, сбой сети раннера)")
-        return
+        raise RuntimeError("strict recheck не получил ни одной живой ноды; публикация остановлена")
+    if len(passed) < MIN_MAIN:
+        raise RuntimeError(
+            f"strict recheck получил только {len(passed)} живых нод (< {MIN_MAIN}); публикация остановлена"
+        )
 
     # пул — всегда обновляем (и miss-счётчики тоже)
     merged = node_pool.merge_pool(node_pool.load_pool(), passed, attempted)
