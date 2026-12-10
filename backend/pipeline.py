@@ -352,6 +352,7 @@ async def _strict_verify_batch(nodes, opts, cancel_event, emit):
         parallel=int(opts.get("verify_parallel", 1)),
         deadline=time.monotonic() + budget,
         target=int(target) if target else None,
+        extras=opts.get("verify_extras"),
         emit=emit,
     )
 

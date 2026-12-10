@@ -377,6 +377,15 @@ def test_pipeline_limited():
     asyncio.run(run())
 
 
+def test_verify_process_cleanup():
+    print("\n── verify.py: process cleanup ──")
+    import inspect
+    from backend import verify
+    source = inspect.getsource(verify.verify_batch)
+    test("verify waits after forced kill", "await asyncio.wait_for(proc.wait(), timeout=2)" in source, True)
+    test("verify supports explicit extras switch", "extras: bool | None = None" in inspect.getsource(verify.verify_nodes), True)
+
+
 # ── pool.py / quality.collapse_exit / status.py / config overrides / telegram ──
 
 def test_pool_and_extras():
@@ -563,6 +572,7 @@ if __name__ == "__main__":
     test_pool_and_extras()
     test_generator_service_groups()
     test_quality_credential_diversity()
+    test_verify_process_cleanup()
     test_tune_decisions()
 
     print("\n── checker.py (network required) ──")

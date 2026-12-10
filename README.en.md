@@ -84,7 +84,7 @@ Open `http://127.0.0.1:1488` in your browser.
 
 ## Automated Generation (CI/CD)
 
-The repository automatically regenerates all subscriptions every **4 hours** (and re-checks the pool hourly) via GitHub Actions. Configs go to the `subscription` branch, live proxies to the `stats` branch. A strict recheck stops publication when the live result is suspiciously small, so a runner/network outage cannot overwrite good data with an empty list.
+The repository automatically regenerates all subscriptions every **4 hours** (and re-checks the pool hourly) via GitHub Actions. Configs go to the `subscription` branch, live proxies to the `stats` branch. A strict recheck stops publication when the live result is suspiciously small, so a runner/network outage cannot overwrite good data with an empty list. The full generator has a 90-minute CI budget because every node is tested through a real client core.
 
 A [free MaxMind license key](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data) is required as `GEOIP_LICENSE_KEY` in repository secrets.
 

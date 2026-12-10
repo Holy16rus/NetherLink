@@ -395,7 +395,8 @@ async def _wait_listener(port: int, deadline_s: float = 20.0) -> bool:
 
 async def verify_batch(mihomo: str, batch: list[dict], slot: int, conc: int,
                        cancel_event: asyncio.Event | None = None,
-                       ref_hash: str | None = None) -> tuple[list[dict], list[dict]]:
+                       ref_hash: str | None = None,
+                       extras: bool = True) -> tuple[list[dict], list[dict]]:
     """Возвращает (прошедшие, проверенные). Прошедшие дополнены latency_ms/kbps/verified
     и (если EXTRAS_ON) exit_ip/exit_loc/svc/integrity. Подменяющие трафик ноды отбрасываются."""
     workdir = tempfile.mkdtemp(prefix="nl-verify-")
@@ -424,7 +425,7 @@ async def verify_batch(mihomo: str, batch: list[dict], slot: int, conc: int,
             node["latency_ms"] = res["latency_ms"]
             node["kbps"] = res["kbps"]
             node["verified"] = True
-            if EXTRAS_ON:
+            if extras:
                 async with xsem:
                     info = await _node_extras(base + i, ref_hash)
                 node["exit_ip"] = info.get("exit_ip")
@@ -469,6 +470,7 @@ async def verify_batch(mihomo: str, batch: list[dict], slot: int, conc: int,
             except Exception:
                 try:
                     proc.kill()
+                    await asyncio.wait_for(proc.wait(), timeout=2)
                 except Exception:
                     pass
         shutil.rmtree(workdir, ignore_errors=True)
@@ -477,6 +479,7 @@ async def verify_batch(mihomo: str, batch: list[dict], slot: int, conc: int,
 async def verify_nodes(nodes: list[dict], cancel_event: asyncio.Event | None = None, *,
                        conc: int = 300, batch_size: int = 400, parallel: int = 1,
                        deadline: float | None = None, target: int | None = None,
+                       extras: bool | None = None,
                        emit=None) -> tuple[list[dict], list[dict]]:
     """Проверяет ноды батчами в заданном порядке. Возвращает (прошедшие, реально проверенные).
 
@@ -486,8 +489,9 @@ async def verify_nodes(nodes: list[dict], cancel_event: asyncio.Event | None = N
     mihomo = find_mihomo()
     if not mihomo:
         raise RuntimeError("mihomo не найден (MIHOMO_BINARY / ~/bin/mihomo / PATH)")
-    ref_hash = await asyncio.to_thread(reference_hash) if EXTRAS_ON else None
-    if emit is not None and EXTRAS_ON:
+    extras_on = EXTRAS_ON if extras is None else bool(extras)
+    ref_hash = await asyncio.to_thread(reference_hash) if extras_on else None
+    if emit is not None and extras_on:
         await emit("log", {"level": "info",
                            "text": "Verify: эталон целостности " + ("получен" if ref_hash else "недоступен — проверка целостности пропущена")})
     batches = [nodes[i:i + batch_size] for i in range(0, len(nodes), batch_size)]
@@ -515,7 +519,7 @@ async def verify_nodes(nodes: list[dict], cancel_event: asyncio.Event | None = N
             except asyncio.QueueEmpty:
                 return
             try:
-                passed, checked = await verify_batch(mihomo, b, slot, conc, cancel_event, ref_hash)
+                passed, checked = await verify_batch(mihomo, b, slot, conc, cancel_event, ref_hash, extras_on)
             except Exception as e:  # сбойный батч не должен валить прогон
                 await log(f"Verify: батч {idx + 1}/{len(batches)} сбой: {type(e).__name__}: {e}")
                 continue

@@ -53,6 +53,11 @@ async def run():
         "verify_target": config.get("verify_target"),
         "verify_conc": config.get("verify_conc", 300),
         "verify_batch": config.get("verify_batch", 450),
+        "verify_extras": (
+            os.environ.get("VERIFY_EXTRAS", "").lower() not in {"0", "false", "no"}
+            if os.environ.get("VERIFY_EXTRAS") is not None
+            else config.get("verify_extras", None)
+        ),
         "tunnel_checks": config.get("tunnel_checks"),
         "http_checks": config.get("http_checks"),
         "early_stop": config.get("early_stop", 0),

@@ -17,7 +17,11 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Strict verification is network-heavy; the old 60m cap killed healthy runs
+    # while the generator was still checking the candidate pool.
+    timeout-minutes: 90
+    env:
+      VERIFY_EXTRAS: "0"
     permissions:
       contents: write
 
