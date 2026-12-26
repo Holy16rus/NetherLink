@@ -1,0 +1,1156 @@
+{
+  "🇺🇸 США 33ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "23.154.136.113",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 41ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "45.86.51.7",
+          "port": 52014,
+          "users": [
+            {
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "shortId": "d4b7e8c1a9f2b3e5",
+          "fingerprint": "random"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 43ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "172.111.38.211",
+          "port": 52014,
+          "users": [
+            {
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "shortId": "d4b7e8c1a9f2b3e5",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 130ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "aws16-beee.ir-learn.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "fd609c20-40c8-4ac8-a294-28f8a40bc6ad",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=j5y3isv065cz6h8lyfhtqk5dsfianl9dilnlatetn8bx1mre0tahl7gc6z3zszve",
+        "headers": {
+          "Host": "aws16-beee.ir-learn.com"
+        }
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws16-beee.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇨🇦 Канада 131ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "15.175.80.35",
+          "port": 443,
+          "users": [
+            {
+              "id": "7ef2cdb8-c2c2-48d3-aa4a-614eb0b02d72",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=foex3y6v75h90k6t2m7swvtgs29gu2ujk7vyr18sj26qj3oyx1vb8qyx58bw9yu6",
+        "headers": {
+          "Host": "aws75-bc96.ir-learn.com"
+        }
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws75-bc96.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇨🇦 Канада 118ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "3.96.230.43",
+          "port": 443,
+          "users": [
+            {
+              "id": "01a020fd-22a3-4684-9022-3df41b6b17ef",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=tb3icqwbp0sb5edcfc6u6ggbsvq4hlzpfearwptb5u5gzjkzkvtc2qqd9ymsnftc",
+        "headers": {
+          "Host": "aws93-89e0.ir-learn.com"
+        }
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws93-89e0.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 137ms": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "67.220.74.188",
+          "port": 1270,
+          "users": [
+            {
+              "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+              "alterId": 0,
+              "security": "none"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 112ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "45.144.112.55",
+          "port": 443,
+          "users": [
+            {
+              "id": "d65cc14c-f53f-4fe2-b262-97856601319c",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision-udp443"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "yahoo.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
+          "shortId": "c39cc7310a",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 128ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "204.12.213.66",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 131ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "3.19.178.72",
+          "port": 443,
+          "users": [
+            {
+              "id": "57c405e5-814d-428a-b039-86c1d5a2ea36",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=dn0y3998efafvbtn02ldk0i10w876sl8wmb9w4ufthwcx1qv38cdrh2utbqzwpvh"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws79-5734.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇨🇦 Канада 126ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "3.97.54.16",
+          "port": 443,
+          "users": [
+            {
+              "id": "f08dd7d5-13d4-4bfa-9796-248feb4d1796",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws21-d83b.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 69ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "173.232.186.7",
+          "port": 52014,
+          "users": [
+            {
+              "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "shortId": "d4b7e8c1a9f2b3e5",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 126ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "18.227.189.119",
+          "port": 443,
+          "users": [
+            {
+              "id": "2818bf9f-edde-4fe2-aeb0-dd76ab33abb5",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=ia27a37ly3zhw4mimwjrbihd380fq704xnto3kdu6g4xk1d4gm5fe8e82k41me1q"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws52-f20e.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 29ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "185.230.230.18",
+          "port": 19999,
+          "method": "aes-256-gcm",
+          "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 49ms": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "38.107.226.17",
+          "port": 1270,
+          "users": [
+            {
+              "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+              "alterId": 0,
+              "security": "auto"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 63ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "200.102.179.179",
+          "port": 8388,
+          "method": "aes-256-gcm",
+          "password": "itzvpn@321"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 100ms": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "38.91.101.201",
+          "port": 1270,
+          "users": [
+            {
+              "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
+              "alterId": 0,
+              "security": "auto"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 48ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "aws17-c3e7.ir-learn.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "2785c8cb-a8c9-4233-a59f-ce43cf9b3a91",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=t2pbubf3irftgbja1x7eh2o9i52nh6mi8z19uoz5p4jo5423x8550yywrdf3yove"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws17-c3e7.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇨🇦 Канада 96ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "134.195.198.163",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "PmCqK98WqhSC"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 217ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "107.151.182.253",
+          "port": 8080,
+          "method": "rc4-md5",
+          "password": "14fFPrbezE3HDZzsMOr6"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 151ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "185.241.211.36",
+          "port": 8443,
+          "users": [
+            {
+              "id": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "xhttp",
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "us2.relayhub.icu",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 109ms": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "38.91.107.49",
+          "port": 18000,
+          "users": [
+            {
+              "id": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+              "alterId": 0,
+              "security": "auto"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 48ms-2": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "47.253.226.114",
+          "port": 443,
+          "users": [
+            {
+              "id": "055a1ce8-2a16-4a0d-a2c2-22826c9b2413",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc",
+          "shortId": "",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 116ms": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "169.197.141.159",
+          "port": 443,
+          "users": [
+            {
+              "id": "ee716238-0808-4db5-a6be-145dab475114",
+              "alterId": 0,
+              "security": "auto"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/linkvws"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "avgobeat.org"
+      }
+    }
+  },
+  "🇺🇸 США 102ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "15.204.247.244",
+          "port": 4444,
+          "method": "aes-256-gcm",
+          "password": "pKEW8JPByTVTLtM"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 166ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "198.46.187.31",
+          "port": 52001,
+          "users": [
+            {
+              "id": "408f08d0-898a-43ab-80b8-574c739ecfb1",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "BlGA_6mnhd_yhrrlaD48mnFsp4oZaI-TCC1RNoYSuis",
+          "shortId": "ef48b69e71f89afb",
+          "fingerprint": "firefox"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 43ms-3": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "5.161.29.23",
+          "port": 443,
+          "users": [
+            {
+              "id": "cdb5ab76-8610-45d9-b22d-dbb351e2b135",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.python.org",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk",
+          "shortId": "f79125b987dc2e81",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 133ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "38.99.82.34",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "TyWIy6paiFUX"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 78ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "108.181.133.138",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "H12pAAJYL"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 109ms-2": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "67.220.85.46",
+          "port": 18000,
+          "users": [
+            {
+              "id": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+              "alterId": 0,
+              "security": "aes-128-gcm"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "🇨🇦 Канада 123ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "aws12-4383.ir-learn.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "117a1ac9-67ed-4857-afe0-b71e36df2e1c",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=sw7wa5hd23h6tpdg5zyyjhz29te2p1kubcufs7bati9w26sxmad21onibouzqu39"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws12-4383.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 150ms": {
+    "protocol": "hysteria2",
+    "settings": {
+      "servers": [
+        {
+          "address": "129.153.220.80",
+          "port": 443,
+          "password": "a1af96a453698e684a4837a5112cb1b2",
+          "tls": {
+            "sni": "www.bing.com",
+            "insecure": true
+          }
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 296ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "5.161.18.186",
+          "port": 443,
+          "users": [
+            {
+              "id": "3c86ce8d-764e-4268-8271-2b6315919a4c",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.ya.ru",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M",
+          "shortId": "82ac653a007b1ae8",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 69ms-2": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "185.95.231.156",
+          "port": 443,
+          "users": [
+            {
+              "id": "1f8cf47a-b66a-4916-979f-26edfcf44eea",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.apple.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To",
+          "shortId": "a3a578ab",
+          "fingerprint": "random"
+        }
+      }
+    }
+  },
+  "🇺🇸 США 75ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "40.160.86.43",
+          "port": 8388,
+          "method": "aes-256-gcm",
+          "password": "itzvpn@321"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 195ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "82.148.230.249",
+          "port": 443,
+          "users": [
+            {
+              "id": "308e77f3-497c-44e9-bdd7-fef91bde53ac",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.apple.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "zn1jAkO7M5Uxt0efmijQMBlhYEdiWbI-q-r98hn39U8",
+          "shortId": "ae003b493b7cb759",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇨🇦 Канада 98ms": {
+    "protocol": "vmess",
+    "settings": {
+      "vnext": [
+        {
+          "address": "23.162.200.198",
+          "port": 18000,
+          "users": [
+            {
+              "id": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+              "alterId": 0,
+              "security": "auto"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 128ms-2": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "aws25-1c33.ir-learn.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "a3a26b69-84b3-4355-af99-64962794f5e3",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=k8cw23t17jcly5pszjw7f1uf073k8cvpihnbfbxftsvaludehjobffxeuqnebd9s"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws25-1c33.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 130ms-2": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "207.244.243.12",
+          "port": 443,
+          "users": [
+            {
+              "id": "a33f9fb8-51bb-46d0-8d3a-6b54fdc15943",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg",
+          "shortId": "d5f348390b201e86",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇨🇦 Канада 99ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "137.184.174.93",
+          "port": 8080,
+          "method": "rc4-md5",
+          "password": "14fFPrbezE3HDZzsMOr6"
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 159ms": {
+    "protocol": "hysteria2",
+    "settings": {
+      "servers": [
+        {
+          "address": "129.153.202.120",
+          "port": 443,
+          "password": "7afc60e328294e377a62701d4678e4d0",
+          "tls": {
+            "sni": "www.bing.com",
+            "insecure": true
+          }
+        }
+      ]
+    }
+  },
+  "🇺🇸 США 197ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "16.8.9.3",
+          "port": 443,
+          "users": [
+            {
+              "id": "9e447387-9824-4e06-8ae9-f4d8c8bd9fe7",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "addons.mozilla.org",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "nYxRHXyZIZaZrKJvXPLGgN1tk2Xdjq7C9mFHMAIUTXQ",
+          "shortId": "0b65f810089fdb11",
+          "fingerprint": "firefox"
+        }
+      }
+    }
+  },
+  "🇬🇧 Великобритания 253ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "66.163.117.245",
+          "port": 443,
+          "method": "chacha20-ietf-poly1305",
+          "password": "n87cM0Lv7Y3T"
+        }
+      ]
+    }
+  },
+  "🇨🇦 Канада 87ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "192.99.151.230",
+          "port": 8388,
+          "method": "aes-256-gcm",
+          "password": "itzvpn@321"
+        }
+      ]
+    }
+  },
+  "🇮🇪 Ирландия 372ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "aws23-5f99.ir-learn.com",
+          "port": 443,
+          "users": [
+            {
+              "id": "8ebb90ec-bc3e-4a67-b230-040cb9fd2229",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu"
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws23-5f99.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇺🇸 США 61ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "140.174.186.5",
+          "port": 443,
+          "users": [
+            {
+              "id": "80183e62-bbbf-44bc-bf61-b668f0e4bbb4",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "www.cloudflare.com",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "q02Pca5OGdTkcpCAKds1EjHX49pnnDABufY5vbdRJ2U",
+          "shortId": "f26d7bf37d722479",
+          "fingerprint": "chrome"
+        }
+      }
+    }
+  },
+  "🇫🇷 Франция 2806ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "152.228.162.19",
+          "port": 80,
+          "users": [
+            {
+              "id": "25f86cb1-2140-4085-abcb-c3a0ea7a4be0",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/vless/",
+        "headers": {
+          "Host": "152.228.162.19"
+        }
+      }
+    }
+  },
+  "🇮🇪 Ирландия 379ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "63.33.112.153",
+          "port": 443,
+          "users": [
+            {
+              "id": "3ef6bee2-dfba-4f2f-8248-885178ac17e4",
+              "encryption": "none",
+              "flow": ""
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "network": "ws",
+      "wsSettings": {
+        "path": "/Cpanel/Api/Logs/key=5kap2udvc1mknx3k3idr8b2qftfu9tt4yf34tfjwj1ywglwzftk3r3yotu1sstbv",
+        "headers": {
+          "Host": "aws95-03d6.ir-learn.com"
+        }
+      },
+      "security": "tls",
+      "tlsSettings": {
+        "serverName": "aws95-03d6.ir-learn.com",
+        "allowInsecure": true
+      }
+    }
+  },
+  "🇫🇷 Франция 380ms": {
+    "protocol": "vless",
+    "settings": {
+      "vnext": [
+        {
+          "address": "9.247.23.209",
+          "port": 443,
+          "users": [
+            {
+              "id": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            }
+          ]
+        }
+      ]
+    },
+    "streamSettings": {
+      "security": "reality",
+      "tlsSettings": {
+        "serverName": "mother-earth.fyi",
+        "allowInsecure": true,
+        "realitySettings": {
+          "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "shortId": "",
+          "fingerprint": "firefox"
+        }
+      }
+    }
+  },
+  "🇬🇧 Великобритания 332ms": {
+    "protocol": "shadowsocks",
+    "settings": {
+      "servers": [
+        {
+          "address": "146.70.46.214",
+          "port": 8080,
+          "method": "rc4-md5",
+          "password": "14fFPrbezE3HDZzsMOr6"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+ "updated_at": "2026-12-26T11:30:43+00:00",
+ "updated_label": "26.12 11:30 UTC",
+ "kind": "recheck",
+ "verifier": "mihomo: HTTPS-проба + закачка ≥200 КБ + сервисы + целостность",
+ "check_from": "GitHub Actions",
+ "main": {
+  "count": 470,
+  "tunnels": 431,
+  "http_socks": 39,
+  "reality": 166,
+  "countries": 36,
+  "median_kbps": 193,
+  "diversity": {
+   "credential_groups": 234,
+   "largest_credential_group": 48
+  }
+ },
+ "top100": {
+  "count": 100,
+  "tunnels": 100,
+  "http_socks": 0,
+  "reality": 30,
+  "countries": 8,
+  "median_kbps": 297,
+  "diversity": {
+   "credential_groups": 69,
+   "largest_credential_group": 6
+  }
+ },
+ "top50": {
+  "count": 50,
+  "tunnels": 50,
+  "http_socks": 0,
+  "reality": 14,
+  "countries": 5,
+  "median_kbps": 392,
+  "diversity": {
+   "credential_groups": 38,
+   "largest_credential_group": 3
+  }
+ },
+ "verify": {
+  "checked": 1800,
+  "passed": 1549,
+  "pass_rate": 86.1,
+  "tcp_live": null,
+  "candidates": null
+ },
+ "pool": {
+  "size": 1500
+ },
+ "services": {
+  "telegram": 442,
+  "youtube": 429,
+  "ai": 447
+ }
+}
