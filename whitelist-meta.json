@@ -1,0 +1,41 @@
+{
+ "generated_at": "2027-01-02T09:55:28.348417+00:00",
+ "sources": [
+  "Vless-Reality-White-Lists-Rus-Mobile.txt",
+  "WHITE-SNI-RU-all.txt",
+  "WHITE-CIDR-RU-checked.txt",
+  "WHITE-CIDR-RU-all.txt",
+  "vless_universal.txt",
+  "whitelist_all.txt",
+  "white_sni_ru.txt",
+  "bypass-1.txt",
+  "bypass-2.txt",
+  "bypass-3.txt",
+  "bypass-4.txt",
+  "bypass-5.txt",
+  "bypass-6.txt",
+  "bypass-7.txt",
+  "bypass-8.txt",
+  "bypass-9.txt",
+  "bypass-all.txt"
+ ],
+ "parsed": 2836,
+ "tcp_alive": 1843,
+ "proto_checked": 2000,
+ "live_configs": 1650,
+ "unique_servers": 1389,
+ "protocols": {
+  "ss": 410,
+  "vless": 729,
+  "vmess": 244,
+  "hysteria2": 3,
+  "trojan": 3
+ },
+ "reality": 646,
+ "verifier": "mihomo: HTTPS-проба + закачка ≥200 КБ",
+ "services": {
+  "telegram": 1372,
+  "youtube": 1364,
+  "ai": 1360
+ }
+}
